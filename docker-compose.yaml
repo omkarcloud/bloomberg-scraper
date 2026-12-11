@@ -1,0 +1,13 @@
+services:
+  bloomberg-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional: leave this unset to go out from your own connection, which is all the
+      # API needs. Set a rotating datacenter proxy only to call /authors/details,
+      # /companies/details or /sections/articles many times in a row: Bloomberg lets one
+      # address open only a few of its pages in a row, then refuses it for a while.
+      # - BLOOMBERG_PROXY=http://user:pass@host:port
